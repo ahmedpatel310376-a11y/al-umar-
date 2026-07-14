@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  background: #ffffff;
+  color: #1f2937;
+  text-rendering: optimizeLegibility;
+}
+
+.dark body {
+  background: #071426;
+  color: #f8fafc;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(13, 110, 253, 0.18);
+}
+
+@layer components {
+  .premium-card {
+    @apply rounded-md border border-navy/10 bg-white shadow-line transition-all duration-300 hover:-translate-y-1 hover:border-electric/35 hover:shadow-card dark:border-white/10 dark:bg-white/5;
+  }
+
+  .premium-card-dark {
+    @apply rounded-md border border-white/10 bg-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-electric/50;
+  }
+}
+
+.map-route {
+  stroke-dasharray: 12;
+  animation: route-dash 8s linear infinite;
+}
+
+@keyframes route-dash {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
