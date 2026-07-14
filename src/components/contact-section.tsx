@@ -15,6 +15,7 @@ import {
   materialTypes,
   type ContactFormValues
 } from "@/lib/contact-schema";
+import { countryCodes } from "@/lib/country-codes";
 import { siteConfig } from "@/lib/site";
 
 declare global {
@@ -50,7 +51,8 @@ export function ContactSection() {
     resolver: zodResolver(contactSchema),
     defaultValues: {
       inquiryType: "I Want to Sell Scrap",
-      materialType: "Ferrous Scrap"
+      materialType: "Ferrous Scrap",
+      countryCode: "+971"
     }
   });
 
@@ -87,7 +89,10 @@ export function ContactSection() {
     const response = await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(values)
+      body: JSON.stringify({
+        ...values,
+        phone: `${values.countryCode} ${values.phone}`.trim()
+      })
     });
 
     const data = (await response.json()) as { message?: string };
@@ -157,8 +162,30 @@ export function ContactSection() {
             <Field label="Email" error={errors.email?.message}>
               <Input {...register("email")} type="email" placeholder="name@company.com" />
             </Field>
-            <Field label="Phone" error={errors.phone?.message}>
-              <Input {...register("phone")} placeholder="+971..." />
+            <Field
+              label="Phone"
+              error={errors.countryCode?.message || errors.phone?.message}
+            >
+              <div className="flex gap-2">
+                <Select
+                  {...register("countryCode")}
+                  aria-label="Country code"
+                  className="w-[7.5rem] shrink-0 px-2"
+                >
+                  {countryCodes.map((c) => (
+                    <option key={`${c.iso2}-${c.dial}`} value={c.dial}>
+                      {c.flag} {c.dial}
+                    </option>
+                  ))}
+                </Select>
+                <Input
+                  {...register("phone")}
+                  type="tel"
+                  inputMode="numeric"
+                  placeholder="50 123 4567"
+                  className="flex-1"
+                />
+              </div>
             </Field>
             <Field label="Country" error={errors.country?.message}>
               <Input {...register("country")} placeholder="Country" />

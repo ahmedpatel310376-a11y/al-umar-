@@ -25,7 +25,12 @@ export const contactSchema = z.object({
   companyName: z.string().min(2, "Company name is required").max(120),
   personName: z.string().min(2, "Person name is required").max(100),
   email: z.string().email("Enter a valid email"),
-  phone: z.string().min(7, "Phone number is required").max(30),
+  countryCode: z.string().min(1, "Select a country code"),
+  phone: z
+    .string()
+    .min(6, "Phone number is required")
+    .max(20)
+    .regex(/^[0-9\s-]+$/, "Digits only"),
   country: z.string().min(2, "Country is required").max(80),
   materialType: z.enum(materialTypes),
   estimatedQuantity: z.string().min(1, "Estimated quantity is required").max(60),
